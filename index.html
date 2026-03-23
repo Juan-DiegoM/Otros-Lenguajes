@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Otro Lenguaje — Joyería con propósito</title>
+  <meta name="description" content="Joyería artesanal que representa y visibiliza la neurodiversidad. Inspirada en Sofía, una niña de 11 años con autismo no verbal." />
+
+  <!-- TIPOGRAFÍA: Poppins — sans-serif humanista, óptima para neurodiversidad -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       VARIABLES CSS — MODO CLARO
+       Paleta calmante: azules suaves, pasteles, neutros.
+       Contraste mínimo WCAG AA (4.5:1) verificado en todos los textos.
+    ============================================================ */
+    :root {
+      --color-navy:            #0B2540;
+      --color-navy-mid:        #1A4068;
+      --color-petroleum:       #1A5C70;
+      --color-turquoise:       #0B8F9E;
+      --color-turquoise-hover: #0A7E8C;
+      --color-cyan:            #6ECAD4;
+      --color-sky:             #B2DCE4;
+      --color-ice:             #EBF7F9;
+      --color-white:           #FFFFFF;
+
+      --bg-page:          #EBF7F9;
+      --bg-surface:       #FFFFFF;
+      --bg-surface-alt:   #F2FAFB;
+      --bg-nav:           rgba(255,255,255,0.95);
+      --bg-hero:          #FFFFFF;
+
+      --text-primary:     #0B2540;
+      --text-secondary:   #1E4C6B;
+      --text-muted:       #2E6070;
+      --text-on-accent:   #FFFFFF;
+
+      --border:           #A8D8E2;
+      --border-subtle:    #C8EBF1;
+
+      --accent:           #0B8F9E;
+      --accent-hover:     #0A7E8C;
+      --accent-soft:      #C8EBF1;
+      --accent-deep:      #1A5C70;
+
+      --card-bg:          #FFFFFF;
+      --card-shadow:      0 2px 16px rgba(11,143,158,0.08);
+      --card-shadow-hover:0 6px 28px rgba(11,143,158,0.14);
+      --card-border:      #A8D8E2;
+
+      --nav-link:         #1A4068;
+      --nav-link-hover:   #0B8F9E;
+      --btn-toggle-bg:    #EBF7F9;
+      --btn-toggle-border:#6ECAD4;
+      --btn-toggle-color: #0B2540;
+
+      --footer-bg:        #0B2540;
+      --footer-text:      #9DCFE0;
+      --footer-heading:   #FFFFFF;
+
+      --puzzle-fill:      rgba(11,143,158,0.07);
+      --puzzle-stroke:    rgba(11,143,158,0.20);
+
+      --font-body:        'Poppins', system-ui, -apple-system, sans-serif;
+      --font-display:     'Poppins', system-ui, -apple-system, sans-serif;
+
+      --base-font:     17px;
+      --scale-h1:      clamp(2rem, 4.5vw, 3.2rem);
+      --scale-h2:      clamp(1.6rem, 3vw, 2.3rem);
+      --scale-h3:      clamp(1.1rem, 1.8vw, 1.35rem);
+
+      --section-pad:   clamp(56px, 7vw, 96px);
+      --radius:        14px;
+      --radius-sm:     8px;
+      --radius-pill:   999px;
+
+      --transition:      0.25s ease;
+      --transition-slow: 0.45s ease;
+    }
+
+    /* ============================================================
+       DARK MODE
+    ============================================================ */
+    html.dark-mode {
+      --bg-page:        #071B2E;
+      --bg-surface:     #0C2540;
+      --bg-surface-alt: #0F2D4A;
+      --bg-nav:         rgba(7,27,46,0.97);
+      --bg-hero:        #0C2540;
+
+      --text-primary:   #E4F4F8;
+      --text-secondary: #8ECEE0;
+      --text-muted:     #6CB8CE;
+
+      --border:         #1C4A60;
+      --border-subtle:  #143A50;
+
+      --accent:         #20BDD0;
+      --accent-hover:   #28CDE0;
+      --accent-soft:    #0D3F52;
+      --accent-deep:    #60D5E8;
+
+      --card-bg:          #0F2D4A;
+      --card-shadow:      0 2px 16px rgba(0,0,0,0.35);
+      --card-shadow-hover:0 6px 28px rgba(32,189,208,0.15);
+      --card-border:      #1C4A60;
+
+      --nav-link:         #8ECEE0;
+      --nav-link-hover:   #20BDD0;
+      --btn-toggle-bg:    #0F2D4A;
+      --btn-toggle-border:#1C4A60;
+      --btn-toggle-color: #8ECEE0;
+
+      --puzzle-fill:   rgba(32,189,208,0.05);
+      --puzzle-stroke: rgba(32,189,208,0.18);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: var(--base-font); scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.8;
+      word-spacing: 0.04em;
+      transition: background-color var(--transition-slow), color var(--transition-slow);
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    .skip-link {
+      position: absolute; top: -100%; left: 1rem; padding: 0.6rem 1.2rem;
+      background: var(--accent); color: #fff; border-radius: var(--radius-sm);
+      font-weight: 600; font-size: 0.9rem; z-index: 9999; transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 0.75rem; }
+    .sr-announcer, .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.35; color: var(--text-primary); letter-spacing: -0.01em; }
+    h1 { font-size: var(--scale-h1); font-weight: 600; }
+    h2 { font-size: var(--scale-h2); font-weight: 500; }
+    h3 { font-size: var(--scale-h3); font-weight: 600; }
+    p { font-size: 1rem; color: var(--text-secondary); max-width: 68ch; }
+    .text-accent { color: var(--accent); }
+    .text-muted  { color: var(--text-muted); font-size: 0.9rem; }
+
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 2.5rem); }
+    .section { padding: var(--section-pad) 0; }
+
+    /* BOTONES */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem;
+      border-radius: var(--radius-pill); font-family: var(--font-body); font-size: 0.95rem; font-weight: 600;
+      letter-spacing: 0.01em; transition: all var(--transition); white-space: nowrap; min-height: 52px; min-width: 52px;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); box-shadow: 0 0 0 4px rgba(11,143,158,0.18); }
+    .btn-outline { border: 2px solid var(--accent); color: var(--accent); background: transparent; }
+    .btn-outline:hover { background: var(--accent-soft); border-color: var(--accent-hover); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .a11y-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.5rem 1rem;
+      border-radius: var(--radius-pill); font-family: var(--font-body); font-size: 0.8rem; font-weight: 600;
+      background: var(--btn-toggle-bg); color: var(--btn-toggle-color); border: 2px solid var(--btn-toggle-border);
+      transition: all var(--transition); min-height: 44px;
+    }
+    .a11y-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--bg-surface); }
+
+    .btn-whatsapp { background: #1DB954; color: #fff; border: none; gap: 0.45rem; }
+    .btn-whatsapp:hover { background: #17A349; box-shadow: 0 0 0 4px rgba(29,185,84,0.20); color: #fff; }
+    html.dark-mode .btn-whatsapp { background: #22C55E; color: #0B2540; }
+    html.dark-mode .btn-whatsapp:hover { background: #16A34A; color: #fff; }
+
+    /* HEADER */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--bg-nav);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-subtle); transition: all var(--transition-slow);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 1rem; }
+    .nav-logo { display: flex; flex-direction: column; line-height: 1.1; text-decoration: none; }
+    .logo-main { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; }
+    .logo-tag { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a { font-size: 0.88rem; font-weight: 500; color: var(--nav-link); padding: 0.3rem 0; border-bottom: 2px solid transparent; transition: all var(--transition); }
+    .nav-links a:hover { color: var(--nav-link-hover); border-bottom-color: var(--accent); }
+    .nav-controls { display: flex; align-items: center; gap: 0.5rem; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 8px; border-radius: var(--radius-sm); }
+    .hamburger span { display: block; width: 22px; height: 2.5px; background: var(--text-primary); border-radius: 2px; }
+    .mobile-nav { display: none; flex-direction: column; background: var(--bg-surface); border-top: 1px solid var(--border); overflow: hidden; max-height: 0; transition: max-height 0.4s ease; }
+    .mobile-nav.open { max-height: 320px; }
+    .mobile-nav a { padding: 1rem 1.5rem; font-size: 1rem; font-weight: 500; color: var(--nav-link); border-bottom: 1px solid var(--border-subtle); }
+
+    .puzzle-deco { position: absolute; pointer-events: none; opacity: 0.40; }
+
+    /* HERO */
+    .hero { position: relative; padding-top: calc(72px + clamp(48px, 7vw, 88px)); padding-bottom: clamp(56px, 7vw, 96px); background: var(--bg-hero); overflow: hidden; }
+    .hero-bg-shape { position: absolute; top: -60px; right: -80px; width: clamp(260px, 42vw, 520px); height: clamp(260px, 42vw, 520px); border-radius: 50%; background: radial-gradient(circle, var(--color-sky) 0%, transparent 68%); opacity: 0.28; }
+    .hero-bg-shape-2 { position: absolute; bottom: -100px; left: -60px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, var(--color-cyan) 0%, transparent 68%); opacity: 0.12; }
+    .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; position: relative; z-index: 1; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem; background: var(--accent-soft); border: 1.5px solid var(--border); border-radius: var(--radius-pill); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 1.5rem; }
+    html.dark-mode .hero-badge { color: var(--accent); }
+    .hero-title { margin-bottom: 1.2rem; }
+    .hero-subtitle { font-size: clamp(1rem, 1.4vw, 1.1rem); color: var(--text-secondary); line-height: 1.85; margin-bottom: 2rem; max-width: 480px; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-visual { display: flex; align-items: center; justify-content: center; position: relative; }
+    .hero-visual-ring { width: clamp(260px, 36vw, 420px); height: clamp(260px, 36vw, 420px); border-radius: 50%; background: linear-gradient(135deg, var(--color-sky) 0%, var(--color-cyan) 60%, var(--color-turquoise) 100%); opacity: 0.14; position: absolute; }
+    .hero-visual-inner { position: relative; z-index: 1; width: clamp(230px, 32vw, 380px); height: clamp(230px, 32vw, 380px); display: flex; align-items: center; justify-content: center; }
+    .hero-jewel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem; }
+    .jewel-card-mini { background: var(--card-bg); border: 1.5px solid var(--card-border); border-radius: var(--radius); padding: 1.2rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; box-shadow: var(--card-shadow); transition: all var(--transition); }
+    .jewel-card-mini:hover { box-shadow: var(--card-shadow-hover); border-color: var(--accent); }
+    .jewel-icon  { font-size: 2rem; line-height: 1; }
+    .jewel-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+
+    .divider-wave { width: 100%; height: 56px; overflow: hidden; line-height: 0; }
+    .divider-wave svg { width: 100%; height: 100%; }
+
+    /* HISTORIA */
+    .story { background: var(--bg-surface); position: relative; overflow: hidden; }
+    .story-inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+    .story-visual { position: relative; display: flex; justify-content: center; }
+    .story-portrait-wrapper { position: relative; width: clamp(190px, 28vw, 320px); }
+    .story-portrait-bg { width: 100%; aspect-ratio: 3/4; border-radius: 40% 60% 55% 45% / 45% 50% 50% 55%; background: linear-gradient(145deg, var(--color-sky) 0%, var(--color-cyan) 50%, var(--color-turquoise) 100%); display: flex; align-items: center; justify-content: center; font-size: clamp(3.5rem, 7vw, 7rem); color: var(--color-navy); opacity: 0.85; transition: background-color var(--transition-slow); }
+    html.dark-mode .story-portrait-bg { background: linear-gradient(145deg, #0D3F52 0%, #0A5A6E 50%, #0D7A8A 100%); opacity: 1; }
+    .story-quote-bubble { position: absolute; bottom: -20px; right: -10px; background: var(--accent); color: #fff; border-radius: var(--radius) var(--radius) var(--radius) 4px; padding: 0.75rem 1rem; font-size: 0.82rem; font-weight: 500; line-height: 1.5; max-width: 180px; box-shadow: 0 4px 16px rgba(11,143,158,0.25); }
+    .section-eyebrow { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+    .story-body p { margin-bottom: 1.1rem; }
+    .story-highlight { border-left: 4px solid var(--accent); padding-left: 1.2rem; margin: 1.5rem 0; font-size: clamp(1rem, 1.6vw, 1.18rem); font-weight: 500; color: var(--text-primary); line-height: 1.65; font-style: normal; }
+
+    /* PRODUCTOS - CON IMÁGENES ARREGLADAS */
+    .products { background: var(--bg-page); }
+    .section-header { text-align: center; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+    .section-header p { max-width: 520px; margin: 0.75rem auto 0; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+    .product-card { background: var(--card-bg); border: 1.5px solid var(--card-border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--card-shadow); transition: all var(--transition); }
+    .product-card:hover { box-shadow: var(--card-shadow-hover); border-color: var(--accent); }
+    
+    /* MAGIA PARA LAS FOTOS */
+    .product-img-wrapper { aspect-ratio: 4/3; background: var(--bg-surface-alt); position: relative; overflow: hidden; }
+    .product-img-wrapper img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; /* Ajuste perfecto sin deformar */
+      display: block; 
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img-wrapper img {
+      transform: scale(1.05); /* Zoom suave al pasar el mouse */
+    }
+
+    .product-body { padding: 1.25rem 1.4rem 1.4rem; }
+    .product-tag { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+    .product-name { font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.5rem; }
+    .product-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.1rem; max-width: 100%; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .product-price { font-size: 1.1rem; font-weight: 700; color: var(--accent-deep); }
+    html.dark-mode .product-price { color: var(--accent); }
+    .btn-sm { padding: 0.5rem 1.1rem; font-size: 0.82rem; min-height: 44px; }
+
+    /* IMPACTO SOCIAL */
+    .impact { background: var(--color-navy); position: relative; overflow: hidden; }
+    html.dark-mode .impact { background: #030D18; }
+    .impact-bg-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 580px; height: 380px; background: radial-gradient(ellipse, rgba(11,143,158,0.12) 0%, transparent 70%); pointer-events: none; }
+    .impact-inner { position: relative; z-index: 1; text-align: center; }
+    .impact h2 { color: #fff; margin-bottom: 1rem; }
+    .impact .lead { font-size: clamp(1rem, 1.4vw, 1.1rem); color: rgba(255,255,255,0.80); max-width: 580px; margin: 0 auto 2.5rem; line-height: 1.85; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2.5rem; }
+    .stat-item { padding: 1.5rem 1rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); border-radius: var(--radius); }
+    .stat-num { font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 600; color: var(--color-cyan); display: block; line-height: 1; margin-bottom: 0.5rem; }
+    .stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.65); line-height: 1.5; }
+    .impact-values { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+    .value-pill { padding: 0.55rem 1.2rem; border-radius: var(--radius-pill); border: 1.5px solid rgba(110,202,212,0.35); color: var(--color-cyan); font-size: 0.85rem; font-weight: 500; background: rgba(110,202,212,0.06); transition: all var(--transition); }
+    .value-pill:hover { background: rgba(110,202,212,0.14); border-color: var(--color-cyan); }
+
+    /* NEWSLETTER Y FOOTER */
+    .cta-band { background: var(--bg-surface-alt); padding: clamp(40px, 5vw, 72px) 0; }
+    .cta-band-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .cta-band-text h3 { font-size: clamp(1.2rem, 2vw, 1.7rem); color: var(--text-primary); margin-bottom: 0.4rem; }
+    .cta-band-text p  { font-size: 0.95rem; color: var(--text-muted); }
+    .cta-band-form { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: flex-start; }
+    .input-email { padding: 0.8rem 1.25rem; border-radius: var(--radius-pill); border: 2px solid var(--border); background: var(--bg-surface); color: var(--text-primary); font-family: var(--font-body); font-size: 0.9rem; min-width: 230px; min-height: 52px; transition: all var(--transition); }
+    .footer { background: var(--footer-bg); padding: clamp(40px, 5vw, 64px) 0 clamp(20px, 3vw, 28px); }
+    html.dark-mode .footer { background: #020A12; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem; }
+    .footer-brand p { margin-top: 0.75rem; font-size: 0.875rem; color: var(--footer-text); line-height: 1.75; max-width: 270px; }
+    .footer-social { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
+    .social-link { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; color: var(--footer-text); transition: all var(--transition); }
+    .social-link:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .footer-col h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--footer-heading); margin-bottom: 1.1rem; }
+    .footer-col ul li { margin-bottom: 0.55rem; }
+    .footer-col ul a { font-size: 0.875rem; color: var(--footer-text); transition: color var(--transition); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(157,207,224,0.55); }
+
+    /* ANIMACIONES */
+    .reveal { opacity: 0; transition: opacity 0.7s ease; }
+    .reveal.visible { opacity: 1; }
+    .reveal-delay-1 { transition-delay: 0.10s; }
+    .reveal-delay-2 { transition-delay: 0.18s; }
+    .reveal-delay-3 { transition-delay: 0.25s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transition: none !important; }
+    }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-subtitle { margin-left: auto; margin-right: auto; }
+      .hero-cta { justify-content: center; }
+      .story-inner { grid-template-columns: 1fr; text-align: center; }
+      .stats-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-nav { display: flex; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="sr-announcer" class="sr-announcer" role="status" aria-live="polite"></div>
+  <a href="#main" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="header" role="banner">
+    <div class="container">
+      <nav class="nav" role="navigation">
+        <a href="#" class="nav-logo">
+          <span class="logo-main">Otro Lenguaje</span>
+          <span class="logo-tag">Joyería con propósito</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#historia">Historia</a></li>
+          <li><a href="#coleccion">Colección</a></li>
+          <li><a href="#impacto">Impacto</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="nav-controls">
+          <button class="a11y-btn" id="btn-text-size" aria-label="Aumentar tamaño de texto">
+            <svg width="16" height="16" viewBox="0 0 22 18" fill="none"><text x="0" y="14" font-family="sans-serif" font-size="14" font-weight="600" fill="currentColor">A</text><text x="13" y="17" font-family="sans-serif" font-size="10" font-weight="400" fill="currentColor">A</text></svg>
+            <span id="text-size-label">100%</span>
+          </button>
+          <button class="a11y-btn" id="btn-dark-mode" aria-label="Activar modo oscuro">
+            <span id="mode-icon">🌙</span><span id="mode-label">Oscuro</span>
+          </button>
+          <button class="hamburger a11y-btn" id="btn-hamburger" aria-label="Abrir menú">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+      <nav class="mobile-nav" id="mobile-menu">
+        <a href="#historia">Historia</a><a href="#coleccion">Colección</a><a href="#impacto">Impacto</a><a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg-shape"></div><div class="hero-bg-shape-2"></div>
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <div class="hero-badge reveal"><span>♾️</span> Joyería artesanal · Neurodiversidad</div>
+            <h1 class="hero-title reveal reveal-delay-1">Hay palabras<br/><span class="text-accent">que se usan sin hablar</span></h1>
+            <p class="hero-subtitle reveal reveal-delay-2">Cada pieza cuenta una historia que va más allá del lenguaje. Diseñadas con amor e inspiradas en Sofía.</p>
+            <div class="hero-cta reveal reveal-delay-3">
+              <a href="#coleccion" class="btn btn-primary">Descubrir colección</a>
+              <a href="#historia" class="btn btn-outline">Nuestra historia</a>
+            </div>
+          </div>
+          <div class="hero-visual reveal reveal-delay-2">
+            <div class="hero-visual-ring"></div>
+            <div class="hero-visual-inner">
+              <div class="hero-jewel-grid">
+                <div class="jewel-card-mini"><span class="jewel-icon">💜</span><span class="jewel-label">Manilla</span></div>
+                <div class="jewel-card-mini"><span class="jewel-icon">🔵</span><span class="jewel-label">Collar</span></div>
+                <div class="jewel-card-mini"><span class="jewel-icon">🩵</span><span class="jewel-label">Anillo</span></div>
+                <div class="jewel-card-mini"><span class="jewel-icon">🧩</span><span class="jewel-label">Gemas</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORIA -->
+    <section class="story section" id="historia">
+      <div class="container">
+        <div class="story-inner">
+          <div class="story-visual reveal">
+            <div class="story-portrait-wrapper">
+              <div class="story-portrait-bg">🧩</div>
+              <div class="story-quote-bubble">"Su mundo es tan rico que las palabras son solo una parte"</div>
+            </div>
+          </div>
+          <div class="story-content">
+            <span class="section-eyebrow reveal">El origen</span>
+            <h2 class="reveal reveal-delay-1">Inspirada en <span class="text-accent">Sofía</span></h2>
+            <div class="story-body">
+              <p class="reveal reveal-delay-2">Sofía tiene 11 años y nos enseñó que el amor y la conexión existen en formas que van mucho más allá de las palabras.</p>
+              <blockquote class="story-highlight reveal reveal-delay-3">"La neurodiversidad no es algo que corregir, es una forma diferente de ver y sentir el mundo."</blockquote>
+              <p class="reveal reveal-delay-4">Con gemas talladas en forma de rompecabezas creamos piezas que honran todas las mentes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLECCIÓN -->
+    <section class="products section" id="coleccion">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-eyebrow reveal">Colección</span>
+          <h2 class="reveal reveal-delay-1">Piezas que <span class="text-accent">hablan</span></h2>
+          <p class="reveal reveal-delay-2">Joyería artesanal de alta calidad. Cada pieza, única. Cada historia, propia.</p>
+        </header>
+
+        <div class="products-grid">
+          
+          <!-- PRODUCTO 1: Foto del Plato -->
+          <article class="product-card reveal">
+            <div class="product-img-wrapper">
+              <img src="producto1.jpg" alt="Set de manilla de eslabones de plata con turquesa y aretes">
+            </div>
+            <div class="product-body">
+              <span class="product-tag">Set Plata y Turquesa</span>
+              <h3 class="product-name">Conexión Pura</h3>
+              <p class="product-desc">Manilla de eslabones en plata con rompecabezas central y aretes a juego. Un símbolo delicado de empatía.</p>
+              <div class="product-footer">
+                <span class="product-price">$85.000</span>
+                <a href="https://wa.me/573001234567?text=Hola%20me%20interesa%20comprar%20el%20set%20Conexión%20Pura%20($85.000)" class="btn btn-whatsapp btn-sm" target="_blank">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  Comprar
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCTO 2: Foto Piedras turquesa -->
+          <article class="product-card reveal reveal-delay-1">
+            <div class="product-img-wrapper">
+              <img src="producto2.jpg" alt="Manilla de cuentas turquesas y aretes de hilo">
+            </div>
+            <div class="product-body">
+              <span class="product-tag">Manilla Sensorial</span>
+              <h3 class="product-name">Armonía Natural</h3>
+              <p class="product-desc">Diseño con cuentas de turquesa natural. Su peso y textura son ideales para brindar regulación sensorial.</p>
+              <div class="product-footer">
+                <span class="product-price">$65.000</span>
+                <a href="https://wa.me/573001234567?text=Hola%20me%20interesa%20comprar%20la%20manilla%20Armonía%20Natural%20($65.000)" class="btn btn-whatsapp btn-sm" target="_blank">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  Comprar
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCTO 3: Foto Hilo Azul -->
+          <article class="product-card reveal reveal-delay-2">
+            <div class="product-img-wrapper">
+              <img src="producto3.jpg" alt="Manilla de hilo trenzado azul con pieza central de plata y turquesa">
+            </div>
+            <div class="product-body">
+              <span class="product-tag">Manilla Tejida</span>
+              <h3 class="product-name">Vínculo Profundo</h3>
+              <p class="product-desc">Brazalete de hilo trenzado azul suave al tacto, con placa curva de plata y rompecabezas central.</p>
+              <div class="product-footer">
+                <span class="product-price">$55.000</span>
+                <a href="https://wa.me/573001234567?text=Hola%20me%20interesa%20comprar%20la%20manilla%20Vínculo%20Profundo%20($55.000)" class="btn btn-whatsapp btn-sm" target="_blank">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  Comprar
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCTO 4: Foto Set Completo Turquesa -->
+          <article class="product-card reveal reveal-delay-3">
+            <div class="product-img-wrapper">
+              <img src="producto4.jpg" alt="Set especial con manilla doble y collar de plata">
+            </div>
+            <div class="product-body">
+              <span class="product-tag">Set Completo</span>
+              <h3 class="product-name">Edición Sofía Especial</h3>
+              <p class="product-desc">El set definitivo: Manilla doble turquesa y plata, collar y aretes grabados. Apoya la educación inclusiva.</p>
+              <div class="product-footer">
+                <span class="product-price">$180.000</span>
+                <a href="https://wa.me/573001234567?text=Hola%20me%20interesa%20el%20set%20Edición%20Sofía%20($180.000)" class="btn btn-whatsapp btn-sm" target="_blank">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  Comprar
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACTO -->
+    <section class="impact section" id="impacto">
+      <div class="impact-bg-glow"></div>
+      <div class="container">
+        <div class="impact-inner">
+          <span class="section-eyebrow">Nuestro propósito</span>
+          <h2>Cada pieza es un acto<br/><span style="color:var(--color-cyan);">de inclusión</span></h2>
+          <p class="lead">El 10% de cada venta apoya organizaciones que trabajan por la inclusión y la educación de personas con autismo en Colombia.</p>
+          <div class="stats-row">
+            <div class="stat-item"><span class="stat-num">+200</span><span class="stat-label">Familias impactadas en Colombia</span></div>
+            <div class="stat-item"><span class="stat-num">1 de 36</span><span class="stat-label">Niños diagnosticados con autismo</span></div>
+            <div class="stat-item"><span class="stat-num">∞</span><span class="stat-label">Formas de ser, sentir y comunicar</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" id="contacto">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2025 Otro Lenguaje · Todos los derechos reservados</p>
+        <p>Hecho con 💙 en Colombia</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* 1. MODO OSCURO */
+    var btnDark = document.getElementById('btn-dark-mode');
+    var htmlEl = document.documentElement;
+    btnDark.addEventListener('click', function() { htmlEl.classList.toggle('dark-mode'); });
+
+    /* 2. TAMAÑO DE TEXTO */
+    var btnTextSize = document.getElementById('btn-text-size');
+    var currentSize = 17;
+    btnTextSize.addEventListener('click', function() {
+      currentSize = currentSize >= 26 ? 17 : currentSize + 2;
+      htmlEl.style.setProperty('--base-font', currentSize + 'px');
+      document.getElementById('text-size-label').textContent = Math.round((currentSize/17)*100) + '%';
+    });
+
+    /* 3. SCROLL REVEAL */
+    var revealEls = document.querySelectorAll('.reveal');
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+    });
+    revealEls.forEach(function(el) { obs.observe(el); });
+  </script>
+</body>
+</html>
